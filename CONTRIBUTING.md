@@ -4,14 +4,14 @@ Read [README.md](README.md) for the CLI's configuration and operational model. T
 
 ## Contents
 
-* [Development setup](#development-setup)
-  * [Shell completions during local development](#shell-completions-during-local-development)
-* [Checks and tests](#checks-and-tests)
-  * [Unit-test conventions](#unit-test-conventions)
-  * [E2E prerequisites and side effects](#e2e-prerequisites-and-side-effects)
-  * [Security scanning](#security-scanning)
-* [Code style and generated files](#code-style-and-generated-files)
-* [Opening a pull request](#opening-a-pull-request)
+- [Development setup](#development-setup)
+  - [Shell completions during local development](#shell-completions-during-local-development)
+- [Checks and tests](#checks-and-tests)
+  - [Unit-test conventions](#unit-test-conventions)
+  - [E2E prerequisites and side effects](#e2e-prerequisites-and-side-effects)
+  - [Security scanning](#security-scanning)
+- [Code style and generated files](#code-style-and-generated-files)
+- [Opening a pull request](#opening-a-pull-request)
 
 ## Development setup
 
@@ -43,7 +43,7 @@ See also upstream [@bomb.sh/tab development guidelines](https://github.com/bombs
 ## Checks and tests
 
 | Command (prefix with `mise exec --` as needed) | Purpose                                                                      |
-|------------------------------------------------|------------------------------------------------------------------------------|
+| ---------------------------------------------- | ---------------------------------------------------------------------------- |
 | `pnpm run build`                               | Type-check and bundle the CLI.                                               |
 | `pnpm run test:unit`                           | Run unit tests only.                                                         |
 | `pnpm run test:e2e`                            | Run real container/SELinux integration tests; read the warnings below first. |
@@ -58,21 +58,21 @@ For ordinary code changes, start with the relevant unit tests, then run `pnpm bu
 
 ### Unit-test conventions
 
-* Place tests beside their implementation as `*.test.ts`; use Vitest's `describe`, `it`, `expect`, and `vi` helpers.
-* Use `InMemoryFsAdaptor` with `setFsAdaptor` / `resetFsAdaptor` for filesystem-dependent behavior. Reuse the factories in `src/testing/compose-fixture.ts` rather than duplicating large fixtures.
-* Mock `zx` subprocess execution or inject the existing command/decryption callbacks. Unit tests must not start containers, decrypt deployment secrets, or mutate a real configuration repository.
-* Restore mocks, environment changes, working directories, and filesystem adaptors after each test.
-* For bug fixes, add a focused regression test and show that it fails before the fix and passes afterward. Cover failure cases as well as success paths when changing validation, secret handling, target selection, or orchestration.
+- Place tests beside their implementation as `*.test.ts`; use Vitest's `describe`, `it`, `expect`, and `vi` helpers.
+- Use `InMemoryFsAdaptor` with `setFsAdaptor` / `resetFsAdaptor` for filesystem-dependent behavior. Reuse the factories in `src/testing/compose-fixture.ts` rather than duplicating large fixtures.
+- Mock `zx` subprocess execution or inject the existing command/decryption callbacks. Unit tests must not start containers, decrypt deployment secrets, or mutate a real configuration repository.
+- Restore mocks, environment changes, working directories, and filesystem adaptors after each test.
+- For bug fixes, add a focused regression test and show that it fails before the fix and passes afterward. Cover failure cases as well as success paths when changing validation, secret handling, target selection, or orchestration.
 
 ### E2E prerequisites and side effects
 
 **Use a disposable Linux host/VM and a disposable checkout, not a production container engine.** The suite in `e2e/test.e2e.ts` is not isolated merely because it passes `--data-dir=e2e`:
 
-* SELinux must support the fixture policy. Tests unconditionally assert filesystem labels and process context, including the hello service's `s0:c100,c203,c204` category and UID/GID `2000:2000`.
-* Fixtures use fixed container names, the external network `main`, and loopback ports `8080` and `8081`. Keep those resources free; do not run fixture suites concurrently against the same engine. Images may need to be pulled or built.
-* The hooks supply their own public test-only `SOPS_AGE_KEY`. You do not need production secrets or a personal decryption key for these fixtures.
-* Tests write and remove `e2e/data/hello/write.txt`, regenerate overlays/proxy configuration, and exercise bind-mount relabeling. Review fixture changes afterward; do not blindly discard existing work.
-* Teardown calls untargeted `down`, teardown errors are only logged as warnings, so passing tests do not guarantee containers were cleaned up. Inspect remaining resources in the disposable environment and clean up only those you own.
+- SELinux must support the fixture policy. Tests unconditionally assert filesystem labels and process context, including the hello service's `s0:c100,c203,c204` category and UID/GID `2000:2000`.
+- Fixtures use fixed container names, the external network `main`, and loopback ports `8080` and `8081`. Keep those resources free; do not run fixture suites concurrently against the same engine. Images may need to be pulled or built.
+- The hooks supply their own public test-only `SOPS_AGE_KEY`. You do not need production secrets or a personal decryption key for these fixtures.
+- Tests write and remove `e2e/data/hello/write.txt`, regenerate overlays/proxy configuration, and exercise bind-mount relabeling. Review fixture changes afterward; do not blindly discard existing work.
+- Teardown calls untargeted `down`, teardown errors are only logged as warnings, so passing tests do not guarantee containers were cleaned up. Inspect remaining resources in the disposable environment and clean up only those you own.
 
 After preparing that environment:
 
@@ -84,17 +84,17 @@ mise exec -- pnpm test:e2e
 
 We use several security tools to help prevent vulnerabilities from being introduced, particularly from a supply-chain pespective:
 
-* [zizmor](https://docs.zizmor.sh/) scans our github actions for misconfigurations
-  * run locally with `mise run zizmor`
-* [trivy](https://trivy.dev/) scans our `pnpm-lock.yaml` for known vulnerabilities in dependencies
-  * run locally with `mise run trivy`
+- [zizmor](https://docs.zizmor.sh/) scans our github actions for misconfigurations
+  - run locally with `mise run zizmor`
+- [trivy](https://trivy.dev/) scans our `pnpm-lock.yaml` for known vulnerabilities in dependencies
+  - run locally with `mise run trivy`
 
 These block installing dependencies and running the build in CI.
 
 We have two additional mise security tasks that aren't yet integrated into CI:
 
-* `mise run trufflehog`
-* `mise run gitleaks`
+- `mise run trufflehog`
+- `mise run gitleaks`
 
 ## Code style and generated files
 
@@ -120,8 +120,8 @@ Do not regenerate types for unrelated changes, and do not hand-edit generated ov
 
 ## Opening a pull request
 
-* Describe the problem, intended behavior, and any compatibility or operational impact. Keep unrelated refactors and dependency upgrades separate.
-* Include focused tests for behavior changes and list actual verification results, including environmental blockers.
-* Update README examples when CLI options, configuration fields, or runtime requirements change; update contributor/agent guidance when workflows change.
-* Review the diff for unexpected generated output, lockfile changes, fixture data, private keys, tokens, and decrypted values. Public e2e credentials must never become deployment credentials.
-* For bug reports, include tool/runtime versions and a minimal redacted configuration plus reproduction steps. Never paste the output of `secrets` without `--list`.
+- Describe the problem, intended behavior, and any compatibility or operational impact. Keep unrelated refactors and dependency upgrades separate.
+- Include focused tests for behavior changes and list actual verification results, including environmental blockers.
+- Update README examples when CLI options, configuration fields, or runtime requirements change; update contributor/agent guidance when workflows change.
+- Review the diff for unexpected generated output, lockfile changes, fixture data, private keys, tokens, and decrypted values. Public e2e credentials must never become deployment credentials.
+- For bug reports, include tool/runtime versions and a minimal redacted configuration plus reproduction steps. Never paste the output of `secrets` without `--list`.

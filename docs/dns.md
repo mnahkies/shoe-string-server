@@ -4,18 +4,18 @@ Most `shoe-string` instances will run both a public proxy, and internal proxy ov
 
 ## Contents
 
-* [Suggested SSL Certificates](#suggested-ssl-certificates)
-* [Example Public Zone Configuration (BIND syntax)](#example-public-zone-configuration-bind-syntax)
-* [DNS Providers](#dns-providers)
-* [DNS Resolver / VPN configuration](#dns-resolver--vpn-configuration)
+- [Suggested SSL Certificates](#suggested-ssl-certificates)
+- [Example Public Zone Configuration (BIND syntax)](#example-public-zone-configuration-bind-syntax)
+- [DNS Providers](#dns-providers)
+- [DNS Resolver / VPN configuration](#dns-resolver--vpn-configuration)
 
 ## Suggested SSL Certificates
 
 For simplicity and to avoid leaking unnecessary information to certificate transparency logs we suggest the following
 DNS record setup, combined with two SSL certificates issued using [Let's Encrypt](https://letsencrypt.org/) via DNS-01 challenges.
 
-* Public cert: `https://example.com`, `https://*.example.com`
-* Internal cert: `https://<hostname>.internal.example.com`, `https://*.<hostname>.internal.example.com`
+- Public cert: `https://example.com`, `https://*.example.com`
+- Internal cert: `https://<hostname>.internal.example.com`, `https://*.<hostname>.internal.example.com`
 
 ## Example Public Zone Configuration (BIND syntax)
 

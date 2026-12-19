@@ -6,56 +6,56 @@
 
 ## Contents
 
-* [Project Status](#project-status)
-  * [Rough Roadmap](#rough-roadmap)
-* [What's new? / Current Features](#whats-new--current-features)
-  * [Reworked conf repo structure](#reworked-conf-repo-structure)
-  * [Smarter reconciliation](#smarter-reconciliation)
-  * [Secrets Management](#secrets-management)
-  * [Stricter container isolation](#stricter-container-isolation)
-  * [Better packaging / update story](#better-packaging--update-story)
-  * [Simplified SSL Certificate management](#simplified-ssl-certificate-management)
-  * [More flexible ingress declaration, and proxy management](#more-flexible-ingress-declaration-and-proxy-management)
-  * [Dependency aware start/stop ordering](#dependency-aware-startstop-ordering)
-  * [Flexible network layout](#flexible-network-layout)
-  * [Shell completions](#shell-completions)
-* [Additional Docs](#additional-docs)
-* [Development](#development)
-* [LLM Policy](#llm-policy)
+- [Project Status](#project-status)
+  - [Rough Roadmap](#rough-roadmap)
+- [What's new? / Current Features](#whats-new--current-features)
+  - [Reworked conf repo structure](#reworked-conf-repo-structure)
+  - [Smarter reconciliation](#smarter-reconciliation)
+  - [Secrets Management](#secrets-management)
+  - [Stricter container isolation](#stricter-container-isolation)
+  - [Better packaging / update story](#better-packaging--update-story)
+  - [Simplified SSL Certificate management](#simplified-ssl-certificate-management)
+  - [More flexible ingress declaration, and proxy management](#more-flexible-ingress-declaration-and-proxy-management)
+  - [Dependency aware start/stop ordering](#dependency-aware-startstop-ordering)
+  - [Flexible network layout](#flexible-network-layout)
+  - [Shell completions](#shell-completions)
+- [Additional Docs](#additional-docs)
+- [Development](#development)
+- [LLM Policy](#llm-policy)
 
 ## Project Status
 
 The following commands are already implemented:
 
-* `up` - starts the cluster
-* `down` - stops the cluster
-* `init` - interactive setup wizard for a new cluster: data directory skeleton, `cluster.yaml`, proxy compose files and HAProxy config templates; installable applications are gathered through the application registry (currently the optional hello-world example)
-* `reconcile` - reconciles the cluster with conf repo state
-* `reload-proxy` - regenerates proxy config and signals haproxy containers
-* `secrets` - decrypts secrets using sops/age
-* `self-update` - updates the CLI to the latest version
+- `up` - starts the cluster
+- `down` - stops the cluster
+- `init` - interactive setup wizard for a new cluster: data directory skeleton, `cluster.yaml`, proxy compose files and HAProxy config templates; installable applications are gathered through the application registry (currently the optional hello-world example)
+- `reconcile` - reconciles the cluster with conf repo state
+- `reload-proxy` - regenerates proxy config and signals haproxy containers
+- `secrets` - decrypts secrets using sops/age
+- `self-update` - updates the CLI to the latest version
 
 ### Rough Roadmap
 
-* Expand the pre-defined application library; registry-backed installation prompts are implemented, but `hello-world` is currently the only installable application
-* `lint` - static analysis of the configuration repo, checking volumes and secrets references all resolve, etc
-* HAProxy conf template could be further cleaned up / abstracted
-* `docker` / `docker-compose` compatibility testing
-* backup orchestration / tooling
-* `updatecli` integration
-* More complete documentation / runbooks. Sorry this will come soon.
+- Expand the pre-defined application library; registry-backed installation prompts are implemented, but `hello-world` is currently the only installable application
+- `lint` - static analysis of the configuration repo, checking volumes and secrets references all resolve, etc
+- HAProxy conf template could be further cleaned up / abstracted
+- `docker` / `docker-compose` compatibility testing
+- backup orchestration / tooling
+- `updatecli` integration
+- More complete documentation / runbooks. Sorry this will come soon.
 
 ## What's new? / Current Features
 
 ### Reworked conf repo structure
 
-* Flat applications structure, as some applications may be available on both internal and public networks
-* Top-level separation of `conf` and `data`
-  * Enables auto-classification of `conf` vs `data` volume mounts for reconciliation purposes
-  * Simplifies `.gitignore` maintenance
-* `cluster.yaml` - new configuration file
-* `secrets.encrypted.yaml` - new sops secrets file
-* `mise.toml` - mise is recommended to manage the `nodejs`, `age`, `sops` runtime dependencies.
+- Flat applications structure, as some applications may be available on both internal and public networks
+- Top-level separation of `conf` and `data`
+  - Enables auto-classification of `conf` vs `data` volume mounts for reconciliation purposes
+  - Simplifies `.gitignore` maintenance
+- `cluster.yaml` - new configuration file
+- `secrets.encrypted.yaml` - new sops secrets file
+- `mise.toml` - mise is recommended to manage the `nodejs`, `age`, `sops` runtime dependencies.
 
 Example:
 
@@ -114,8 +114,8 @@ to isolate containers from the host, and each-other.
 Explicit SELinux labels are preferred, eg:
 
 ```yaml
-    security_opt:
-      - label:level:s0:c100,c209,c211
+security_opt:
+  - label:level:s0:c100,c209,c211
 ```
 
 To give each container a stable labeling, such that we don't have to relabel its volumes on every recreation.
@@ -173,15 +173,15 @@ echo 'source ~/.shoe-string-completion.zsh' >> ~/.zshrc
 
 ## Additional Docs
 
-* [install.md](./docs/install.md)
-* [dns.md](./docs/dns.md)
-* [postres.md](./docs/postgres.md)
+- [install.md](./docs/install.md)
+- [dns.md](./docs/dns.md)
+- [postres.md](./docs/postgres.md)
 
 ## Development
 
-* [Contributing](CONTRIBUTING.md): setup, test selection, formatting, and review checklist.
-* [Agent guidance](AGENTS.md): repository map, implementation constraints, and verification instructions.
-* [License](LICENSE).
+- [Contributing](CONTRIBUTING.md): setup, test selection, formatting, and review checklist.
+- [Agent guidance](AGENTS.md): repository map, implementation constraints, and verification instructions.
+- [License](LICENSE).
 
 ## LLM Policy
 

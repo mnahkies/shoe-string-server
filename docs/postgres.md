@@ -7,10 +7,10 @@ Scrappy guide to operating `postgres` using `shoe-string-server`
 
 ## Contents
 
-* [Running](#running)
-* [Connecting](#connecting)
-* [Backups](#backups)
-* [Upgrades](#upgrades)
+- [Running](#running)
+- [Connecting](#connecting)
+- [Backups](#backups)
+- [Upgrades](#upgrades)
 
 ## Running
 
@@ -41,7 +41,7 @@ services:
       - internal
       - postgres
     environment:
-      POSTGRES_PASSWORD: 'change me'
+      POSTGRES_PASSWORD: "change me"
     volumes:
       - type: bind
         source: ${DATA_BASE_PATH}/postgres/16/data
@@ -86,8 +86,8 @@ docker run -it --name=postgres-upgrade -v $HOME/data/postgres:/var/lib/postgresq
 
 Then in `postgres.yaml` application:
 
-* Update docker tag
-* Update data directory volume
+- Update docker tag
+- Update data directory volume
 
 Now start the new version and check everything is working:
 
