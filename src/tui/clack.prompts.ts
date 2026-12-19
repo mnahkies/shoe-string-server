@@ -20,12 +20,15 @@ export function resetPromptIo() {
 /**
  * Exits cleanly when a prompt result is a cancellation (ctrl-c / escape).
  */
-export function unwrap<T>(value: T | symbol, opts?: {message?: string}): T {
+export function unwrap<T>(
+  value: T | typeof rawP.CANCEL_SYMBOL,
+  opts?: {message?: string},
+): T {
   if (rawP.isCancel(value)) {
     rawP.cancel(opts?.message ?? "Cancelled", promptIo)
     process.exit(0)
   }
-  return value as T
+  return value
 }
 
 /**
