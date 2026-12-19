@@ -5,10 +5,10 @@ with rootless `podman`, so your mileage may vary when using other runtimes.
 
 ## Contents
 
-* [Operating System Requirements](#operating-system-requirements)
-* [Installing `shoe-string`](#installing-shoe-string)
-  * [From `git`](#from-git)
-  * [From `npm`](#from-npm)
+- [Operating System Requirements](#operating-system-requirements)
+- [Installing `shoe-string`](#installing-shoe-string)
+  - [From `git`](#from-git)
+  - [From `npm`](#from-npm)
 
 ## Operating System Requirements
 
@@ -16,10 +16,10 @@ This assumes you are using Amazon Linux 2023, but should be relatively portable 
 
 Broadly it:
 
-* Installs git, podman / podman-compose (fork pending upstreaming patches)
-* Installs mise and configures it for `bash`
-* Enables unprivileged binding of port 53 and up, as well as user lingering
-* Installs `shoe-string`
+- Installs git, podman / podman-compose (fork pending upstreaming patches)
+- Installs mise and configures it for `bash`
+- Enables unprivileged binding of port 53 and up, as well as user lingering
+- Installs `shoe-string`
 
 > \[!WARNING]
 > This script is meant to be run as `ec2-user` in an interactive login shell.
@@ -118,7 +118,7 @@ shoe-string --version
 We publish stable releases to [npm](https://www.npmjs.com/package/shoe-string-server). You can install these, however you please, here are some options:
 
 | package manager | command                                     |
-|-----------------|---------------------------------------------|
+| --------------- | ------------------------------------------- |
 | mise            | `mise install npm:shoe-string-server`       |
 | pnpm            | `pnpm add -g shoe-string-server@latest`     |
 | npm             | `npm install -g shoe-string-server@latest`  |
