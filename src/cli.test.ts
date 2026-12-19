@@ -10,6 +10,13 @@ vi.mock("./lib/docker-cli.ts", () => ({
   getRunningComposeFiles: vi.fn(),
 }))
 
+const globalShortOptions = [
+  "-V\toutput the version number",
+  "-d\tPath to configuration/data directory (default: DATA_BASE_PATH or cwd)",
+  "-h\tdisplay help for command",
+  ":4",
+].join("\n")
+
 const mockConfig: ServerConfig = {
   rootConfDir: "/dummy",
   secretsFile: "/dummy/secrets.yaml",
@@ -76,7 +83,7 @@ describe("CLI Program", () => {
 
   it("completes options for the up command", async () => {
     expect(await getCompletionOutput(["up", "-"], mockConfig)).toBe(
-      "-h\tdisplay help for command\n:4",
+      globalShortOptions,
     )
     expect(await getCompletionOutput(["up", "--"], mockConfig)).toContain(
       "--force-recreate\tForce recreation of containers, even if nothing changed",
@@ -91,7 +98,7 @@ describe("CLI Program", () => {
 
   it("completes options for the down command", async () => {
     expect(await getCompletionOutput(["down", "-"], mockConfig)).toBe(
-      "-h\tdisplay help for command\n:4",
+      globalShortOptions,
     )
     expect(await getCompletionOutput(["down", "--"], mockConfig)).toContain(
       "--help\tdisplay help for command",
@@ -115,7 +122,7 @@ describe("CLI Program", () => {
 
   it("completes options for the reconcile command", async () => {
     expect(await getCompletionOutput(["reconcile", "-"], mockConfig)).toBe(
-      "-h\tdisplay help for command\n:4",
+      globalShortOptions,
     )
     expect(
       await getCompletionOutput(["reconcile", "--"], mockConfig),
@@ -124,7 +131,7 @@ describe("CLI Program", () => {
 
   it("completes options for the reload-proxy command", async () => {
     expect(await getCompletionOutput(["reload-proxy", "-"], mockConfig)).toBe(
-      "-h\tdisplay help for command\n:4",
+      globalShortOptions,
     )
     expect(
       await getCompletionOutput(["reload-proxy", "--"], mockConfig),
@@ -133,7 +140,7 @@ describe("CLI Program", () => {
 
   it("completes options for the self-update command", async () => {
     expect(await getCompletionOutput(["self-update", "-"], mockConfig)).toBe(
-      "-h\tdisplay help for command\n:4",
+      globalShortOptions,
     )
     expect(
       await getCompletionOutput(["self-update", "--"], mockConfig),
